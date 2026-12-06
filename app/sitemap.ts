@@ -4,7 +4,7 @@ import { getBlogPosts } from 'app/blog/utils';
 
 export const baseUrl = 'https://bolaji.de';
 
-const PAGES = ['', '/projects', '/music', '/uses', '/recognitions', '/tapestry'];
+const PAGES = ['', '/projects', '/music', '/uses', '/recognitions', '/tapestry', '/proot'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getBlogPosts();

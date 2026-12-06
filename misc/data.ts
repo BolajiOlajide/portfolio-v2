@@ -10,6 +10,12 @@ export const PROJECTS: Array<{
       link: "/tapestry",
     },
     {
+      name: "Proot",
+      description:
+        "A free macOS menu bar app. Sig, a small dog, shows what's using your Mac's memory and disk, clears what's safe to clear, and speaks up only when your Mac is struggling.",
+      link: "/proot",
+    },
+    {
       name: "Annie",
       description:
         "Imagine a world where you can share your favorite songs and playlists without having to bother about which streaming platform you are using. That's the world Annie is building.",

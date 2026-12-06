@@ -13,10 +13,10 @@ import styles from "./nav.module.scss";
 
 const ITEMS = ["blog", "uses", "music", "projects", "recognitions"];
 
-// A post sits under blog; the Tapestry page sits under projects.
+// A post sits under blog; the Tapestry and Proot pages sit under projects.
 function activeSection(pathname: string) {
   const first = pathname.split("/")[1] || "";
-  return first === "tapestry" ? "projects" : first;
+  return first === "tapestry" || first === "proot" ? "projects" : first;
 }
 
 // Dark top bar: mark | ruled link cells | now-playing. Below 900px the links collapse into a dropdown.
