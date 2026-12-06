@@ -1,0 +1,45 @@
+---
+template: post
+title: What is System Data on a Mac, and what's safe to clear?
+slug: what-is-system-data-on-mac
+draft: false
+date: 2026-12-06
+summary: System Data is the grey bar in your Mac's storage settings that nobody explains. Here's what's usually in it, which parts clear themselves, and which you can safely clear.
+category: tech
+tags: mac, macos, storage, system data, disk space
+---
+
+Open **System Settings → General → Storage** and you'll see a coloured bar: Applications, Documents, Photos, and a large grey slice called **System Data**. It's often tens of gigabytes. It has no breakdown, no list and no button.
+
+System Data isn't one thing. It's everything macOS couldn't put in another category. Apple doesn't publish an exact list, but on most Macs it's made of the same few things. Some of them clear themselves, some are safe to clear, and some you should leave alone.
+
+## Parts that clear themselves
+
+**Time Machine local snapshots.** If you use Time Machine, macOS keeps hourly snapshots on your own disk, so you can restore files while your backup drive isn't plugged in. They can look huge, but macOS deletes them on its own when the space is needed, and drops them after about a day. You can see them by running `tmutil listlocalsnapshots /` in Terminal.
+
+**Swap and the sleep image.** When memory runs short, macOS moves some of it to disk ("swap"). The sleep image is a copy of memory kept for when the battery runs out while the Mac sleeps. Swap shrinks when you quit heavy apps, and goes back to nothing when you restart.
+
+**Logs.** macOS writes logs constantly and rotates them on its own. They're rarely big.
+
+## Parts that are safe to clear
+
+**Caches.** Apps keep downloaded and generated files to work faster: thumbnails, web pages, streamed music. Deleting a cache is safe because the app rebuilds it, but only clear one while its app is closed. Some caches fill back up within days, so this buys space rather than solving anything.
+
+**Developer leftovers**, if you write software or once installed Xcode:
+
+- Xcode's build folder (`~/Library/Developer/Xcode/DerivedData`) is rebuilt on the next build.
+- iPhone debug files (`iOS DeviceSupport`) are copied again the next time you connect that iPhone to Xcode. A few gigabytes per iOS version, and old versions pile up.
+- iOS Simulators and their runtimes can be 5–10 GB each. Old ones you no longer test on can go.
+- Package manager caches (npm, Homebrew, CocoaPods, Gradle and others) are downloaded again when needed.
+- `node_modules` folders in projects you haven't opened in months come back with `npm install`.
+- Docker images you no longer use. Docker keeps everything in one large disk image that shows up as System Data.
+
+**Old macOS installers.** "Install macOS …" apps left in Applications after an upgrade are 12 GB or more each, and you can download them again.
+
+## Parts to leave alone
+
+Anything inside `/System`, `/private/var` or `/Library` that you don't recognise. Deleting the wrong file there can stop your Mac from starting up, and the space is rarely worth it. "Cleaner" apps that offer to clear these with one big button cause more problems than they solve.
+
+## Clearing it without guessing
+
+You can do all of the above by hand in Finder and Terminal. I made [Proot](/proot), a free menu bar app, to do it for you. Its Storage tab names what's inside System Data on your Mac and lists only what's safe to clear: caches, developer leftovers and old installers. It shows exactly what will go before anything does, and moves your own files to the Trash rather than deleting them. It also tells you what grew since the last day it looked, which is usually the real answer to "where did my space go?"
