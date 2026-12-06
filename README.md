@@ -34,6 +34,13 @@ cp .env.example .env.local
 | `SPOTIFY_CLIENT_ID`     | Client ID of a Spotify developer app             |
 | `SPOTIFY_CLIENT_SECRET` | Client secret of the same app                    |
 | `SPOTIFY_REFRESH_TOKEN` | Refresh token for the account being displayed    |
+| `AIRTABLE_TOKEN`        | Airtable token that can write to the feedback base |
+| `AIRTABLE_BASE_ID`      | The base holding Proot feedback (starts with `app`) |
+| `AIRTABLE_FEEDBACK_TABLE` | Table name; defaults to `Proot Feedback`        |
+
+The Proot feedback form (`/proot/feedback`) saves to that table, whose fields
+are message (long text), email (email), and version, "macos version" and
+"macos model" (single line text), named exactly so: Airtable field names are case-sensitive. Without the variables the form says feedback isn't set up yet.
 
 ## Where things live
 

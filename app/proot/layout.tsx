@@ -1,6 +1,5 @@
 import { ReactNode } from "react";
 
-import PageHero from "app/components/page-hero";
 import { pageMetadata } from "misc/metadata";
 
 export const metadata = pageMetadata({
@@ -16,17 +15,8 @@ export const metadata = pageMetadata({
   },
 });
 
-const layout = ({ children }: { children: ReactNode }) => {
-  return (
-    <>
-      <PageHero
-        index="04.2"
-        title="Proot"
-        description="A free menu bar app for macOS. Sig, a small dog, shows how your Mac is doing: what's using its memory, what's filling its disk, and what's safe to clear."
-      />
-      {children}
-    </>
-  );
-};
+// Each page under /proot draws its own hero: the feedback form isn't the
+// product page.
+const layout = ({ children }: { children: ReactNode }) => <>{children}</>;
 
 export default layout;

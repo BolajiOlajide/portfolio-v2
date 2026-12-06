@@ -1,0 +1,101 @@
+@use 'mixins' as *;
+
+.form,
+.sent {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 640px;
+  padding: var(--space-56) 0 var(--space-72);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  textarea,
+  input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    resize: vertical;
+
+    &::placeholder {
+      color: var(--ink-2);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--indigo);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.system {
+  font-size: var(--text-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+
+  span {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink);
+  }
+}
+
+.error {
+  font-size: var(--text-small);
+  color: var(--orange);
+}
+
+.submit {
+  align-self: flex-start;
+  padding: 16px 28px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.sent {
+  h2 {
+    font-family: var(--font-display);
+    font-size: 40px;
+    line-height: 1;
+  }
+
+  p {
+    font-size: var(--text-small);
+    line-height: var(--lh-small);
+  }
+}
