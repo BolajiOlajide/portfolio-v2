@@ -29,7 +29,7 @@ export function generateMetadata({ params }) {
   let { title, date, summary: description, image } = post.metadata;
   let ogImage = image
     ? image
-    : `${baseUrl}/og?title=${encodeURIComponent(title)}`;
+    : `${baseUrl}/og?title=${encodeURIComponent(title)}&v=2`;
 
   return {
     title,
@@ -89,7 +89,7 @@ export default function Blog({ params }) {
             dateModified: post.metadata.date,
             description: post.metadata.summary,
             image: new URL(
-              post.metadata.image || `/og?title=${encodeURIComponent(post.metadata.title)}`,
+              post.metadata.image || `/og?title=${encodeURIComponent(post.metadata.title)}&v=2`,
               baseUrl,
             ).href,
             url: `${baseUrl}/blog/${post.slug}`,
