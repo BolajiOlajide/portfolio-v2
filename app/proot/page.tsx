@@ -127,6 +127,10 @@ export default async function Proot() {
             <li>
               <strong>From anywhere.</strong> Click Sig in the menu bar, or press ⌃⌥P.
             </li>
+            <li>
+              <strong>Sig keeps you posted.</strong> He sniffs while Proot scans, digs while it
+              cleans, and jumps when a cleanup is done.
+            </li>
           </ul>
 
           <h2>Nothing is deleted without you</h2>
