@@ -72,6 +72,61 @@
   height: 88px;
 }
 
+// The Homebrew alternative, under the download card and in the same frame.
+.brew {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 24px;
+  padding: 20px 28px;
+  border: 1px solid var(--ink);
+
+  @include below($bp-sm) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.brewText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brewLabel {
+  font-size: 12px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.brewCommand {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--indigo);
+  overflow-wrap: anywhere;
+}
+
+.brewCopy {
+  flex-shrink: 0;
+  padding: 8px 18px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 200ms;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--ink);
+    color: var(--cream);
+  }
+}
+
 .meta {
   margin-top: 20px;
   font-size: 14px;

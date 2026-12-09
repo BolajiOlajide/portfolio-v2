@@ -3,6 +3,7 @@ import Label from "app/components/label";
 import PageHero from "app/components/page-hero";
 import Prose from "app/components/prose";
 import UnderlineLink from "app/components/underline-link";
+import BrewCommand from "./brew-command";
 import styles from "./proot.module.scss";
 
 const RELEASES = "https://github.com/BolajiOlajide/proot-releases/releases";
@@ -82,6 +83,8 @@ export default async function Proot() {
           </p>
         </div>
       </section>
+
+      <BrewCommand />
 
       <p className={styles.meta}>
         {version && <>Version {version} · </>}
@@ -213,8 +216,8 @@ export default async function Proot() {
 
           <h2>Installing</h2>
           <p>
-            Open the DMG and drag Proot into Applications, or install it with Homebrew:{" "}
-            <code>brew install --cask bolajiolajide/tap/proot</code>. On first launch a short welcome
+            Open the DMG and drag Proot into Applications, or install it with the Homebrew
+            command above; Homebrew then leaves updates to Proot. On first launch a short welcome
             shows where Sig lives in the menu bar and asks whether Proot should open at login
             and send alerts.
           </p>
