@@ -8,6 +8,7 @@ export type PostMetadata = {
   image?: string;
   tags: string[];
   readTime: string;
+  draft: boolean;
 };
 
 export type Post = {
@@ -30,8 +31,11 @@ function parseFrontmatter(fileContent: string) {
     let value = valueArr.join(': ').trim();
     value = value.replace(/^['"](.*)['"]$/, '$1'); // Remove quotes
 
-    if (key.trim() !== 'tags') {
-      metadata[key.trim() as keyof Omit<PostMetadata, 'tags'>] = value;
+    if (key.trim() === 'draft') {
+      metadata.draft = value.toLowerCase() === 'true';
+    } else if (key.trim() !== 'tags') {
+      metadata[key.trim() as keyof Omit<PostMetadata, 'tags' | 'draft'>] =
+        value;
     } else {
       metadata['tags'] = value
         .split(',')
@@ -54,6 +58,7 @@ function parseFrontmatter(fileContent: string) {
     ...metadata,
     readTime,
     tags: metadata.tags || [],
+    draft: metadata.draft ?? false,
   } as PostMetadata;
 
   return { metadata: completeMetadata, content };
@@ -82,15 +87,19 @@ function getMDXData(dir) {
   });
 }
 
+// Drafts stay visible under `next dev` so they can be previewed, and are left
+// out of every production page, the sitemap and the RSS feed.
+const SHOW_DRAFTS = process.env.NODE_ENV === 'development';
+
 export function getBlogPosts() {
-  return getMDXData(path.join(process.cwd(), 'app', 'blog', 'posts')).sort(
-    (a, b) => {
+  return getMDXData(path.join(process.cwd(), 'app', 'blog', 'posts'))
+    .filter((post) => SHOW_DRAFTS || !post.metadata.draft)
+    .sort((a, b) => {
       if (new Date(a.metadata.date) > new Date(b.metadata.date)) {
         return -1;
       }
       return 1;
-    }
-  );
+    });
 }
 
 export function getLastThreeBlogPosts() {
